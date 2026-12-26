@@ -1,17 +1,17 @@
-/* Stars — mobile menu, reveal on scroll, twinkling hero stars, quiz. */
+/* Yıldızlar — mobil menü, kaydırmalı görünme, parıldayan yıldızlar, test. */
 (function () {
   "use strict";
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Mobile menu */
+  /* Mobil menü */
   var toggle = document.getElementById("menu-toggle");
   var nav = document.getElementById("site-nav");
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      toggle.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
     });
     nav.addEventListener("click", function (e) {
       if (e.target.tagName === "A") {
@@ -21,7 +21,7 @@
     });
   }
 
-  /* Reveal on scroll */
+  /* Kaydırmalı görünme */
   var items = document.querySelectorAll(".reveal");
   if (reduce || !("IntersectionObserver" in window)) {
     Array.prototype.forEach.call(items, function (el) { el.classList.add("in"); });
@@ -37,7 +37,7 @@
     Array.prototype.forEach.call(items, function (el) { io.observe(el); });
   }
 
-  /* Twinkling stars over the hero image */
+  /* Hero görseli üzerinde parıldayan yıldızlar */
   var canvas = document.getElementById("starfield");
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext("2d");
@@ -99,7 +99,7 @@
     });
   }
 
-  /* Quiz */
+  /* Test */
   var quiz = document.getElementById("quiz-box");
   if (quiz) {
     var scoreEl = document.getElementById("quiz-score");
@@ -124,11 +124,11 @@
           if (i === answer) {
             right++;
             btn.classList.add("right");
-            reply.textContent = "Correct. " + q.dataset.why;
+            reply.textContent = "Doğru. " + q.dataset.why;
           } else {
             btn.classList.add("wrong");
             options[answer].classList.add("right");
-            reply.textContent = "Not quite. " + q.dataset.why;
+            reply.textContent = "Olmadı. " + q.dataset.why;
           }
           reply.hidden = false;
           showScore();
@@ -156,7 +156,7 @@
     showScore();
   }
 
-  /* Footer year */
+  /* Alt bilgide yıl */
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 })();
