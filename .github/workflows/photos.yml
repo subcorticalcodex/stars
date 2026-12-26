@@ -15,21 +15,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
+
       - name: Download and shrink photos
         run: |
           set -euo pipefail
-          mkdir -p build assets
-          # Star field over sea oats, Kennedy Space Center, 2019. NASA/Glenn Benson.
-          curl -fsSL -A "Mozilla/5.0" -o build/hero-src.jpg "https://images-assets.nasa.gov/image/KSC-20191031-PH-GEB01_0003/KSC-20191031-PH-GEB01_0003~medium.jpg"
-          # Cosmic Rosebud star-forming region, WISE infrared. NASA/JPL-Caltech/UCLA.
-          curl -fsSL -A "Mozilla/5.0" -o build/nebula-src.jpg "https://images-assets.nasa.gov/image/PIA12959/PIA12959~medium.jpg"
-          # Night sky over beach grass, Kennedy Space Center, 2024. NASA/Glenn Benson.
-          curl -fsSL -A "Mozilla/5.0" -o build/look-up-src.jpg "https://images-assets.nasa.gov/image/KSC-20240130-PH-GEB02_0006/KSC-20240130-PH-GEB02_0006~medium.jpg"
-
-          ffmpeg -y -loglevel error -i build/hero-src.jpg -vf "scale=1000:-2:flags=lanczos" -c:v libwebp -quality 40 -compression_level 6 assets/hero.webp
-          ffmpeg -y -loglevel error -i build/nebula-src.jpg -vf "scale=560:-2:flags=lanczos" -c:v libwebp -quality 45 -compression_level 6 assets/nebula.webp
-          ffmpeg -y -loglevel error -i build/look-up-src.jpg -vf "scale=640:-2:flags=lanczos" -c:v libwebp -quality 50 -compression_level 6 assets/look-up.webp
-          ls -l assets/*.webp
+          mkdir -p assets
+          python3 - <<'PY'
+          import io, os, urllib.request
+          from PIL import Image
+          jobs = [
+              # Star field over sea oats, Kennedy Space Center, 2019. NASA/Glenn Benson.
+              ("https://images-assets.nasa.gov/image/KSC-20191031-PH-GEB01_0003/KSC-20191031-PH-GEB01_0003~medium.jpg", "assets/hero.webp", 1000, 40),
+              # Cosmic Rosebud star-forming region, WISE infrared. NASA/JPL-Caltech/UCLA.
+              ("https://images-assets.nasa.gov/image/PIA12959/PIA12959~medium.jpg", "assets/nebula.webp", 560, 45),
+              # Night sky over beach grass, Kennedy Space Center, 2024. NASA/Glenn Benson.
+              ("https://images-assets.nasa.gov/image/KSC-20240130-PH-GEB02_0006/KSC-20240130-PH-GEB02_0006~medium.jpg", "assets/look-up.webp", 640, 50),
+          ]
+          for url, out, width, quality in jobs:
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              data = urllib.request.urlopen(req, timeout=60).read()
+              img = Image.open(io.BytesIO(data)).convert("RGB")
+              height = round(img.height * width / img.width)
+              img = img.resize((width, height), Image.LANCZOS)
+              img.save(out, "WEBP", quality=quality, method=6)
+              size = os.path.getsize(out)
+              print(out, img.size, size, "bytes")
+              if size > 30000:
+                  raise SystemExit(f"{out} is too large: {size} bytes")
+          PY
 
       - name: Commit photos
         run: |
