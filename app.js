@@ -38,7 +38,7 @@
   }
 
   /* Twinkling stars over the hero image */
-  var canvas = document.getElementById("sky");
+  var canvas = document.getElementById("starfield");
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext("2d");
     var stars = [];
