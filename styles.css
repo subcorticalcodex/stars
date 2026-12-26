@@ -469,6 +469,7 @@ a:hover { text-decoration: underline; }
 }
 .const {
   flex: 1 1 300px;
+  min-width: 260px;
   max-width: 384px;
   padding: 1.5rem 1.5rem 1.6rem;
   background: rgba(4, 6, 13, 0.55);
