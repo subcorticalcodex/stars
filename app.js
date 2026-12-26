@@ -100,7 +100,7 @@
   }
 
   /* Quiz */
-  var quiz = document.getElementById("quiz");
+  var quiz = document.getElementById("quiz-box");
   if (quiz) {
     var scoreEl = document.getElementById("quiz-score");
     var resetEl = document.getElementById("quiz-reset");
