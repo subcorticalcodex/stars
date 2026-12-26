@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stars — A small guide to the night sky</title>
+  <meta name="description" content="What stars are, why they shine, how their colour shows temperature, how they live and die, and how to find them in tonight's sky.">
+  <meta name="theme-color" content="#04060d">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head" id="top">
+    <div class="wrap head-row">
+      <a class="brand" href="#top" aria-label="Stars — back to top">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name">Stars</span>
+      </a>
+      <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="#learn">What is a star</a>
+        <a href="#colours">Colours</a>
+        <a href="#life">Life</a>
+        <a href="#sky">Constellations</a>
+        <a href="#look-up">Look up</a>
+        <a class="nav-cta" href="#quiz">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-img" src="assets/hero.jpg" alt="A dense field of stars and the Milky Way rising over a dark mountain ridge" width="720" height="388" fetchpriority="high">
+      <canvas id="sky" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-fade" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <p class="kicker">A small guide to the night sky</p>
+        <h1 id="hero-title">Every point of light<br>is a <em>sun</em>.</h1>
+        <p class="hero-lede">Most stars you can see by eye are hundreds of light-years away. This page shows what they are, why they shine, and how to find a few of them tonight — no telescope needed.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#learn">Start looking</a>
+          <a class="btn btn-ghost" href="#quiz">Take the quiz</a>
+        </div>
+      </div>
+      <div class="wrap hero-stats">
+        <div class="stat">
+          <strong>100–400 billion</strong>
+          <span>stars in the Milky Way</span>
+        </div>
+        <div class="stat">
+          <strong>4.24 light-years</strong>
+          <span>to Proxima Centauri, the next star after the Sun</span>
+        </div>
+        <div class="stat">
+          <strong>≈ 5,800 K</strong>
+          <span>at the Sun's visible surface</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- What is a star -->
+    <section class="section" id="learn" aria-labelledby="learn-title">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="kicker">01 — The basics</p>
+          <h2 id="learn-title">A star is a <em>ball of gas</em> that shines by itself.</h2>
+          <p>Stars are made mostly of hydrogen and helium. Gravity pulls the gas inward. The core becomes so hot and dense that hydrogen nuclei join to form helium — a process called <strong>fusion</strong> — and this releases a huge amount of energy as light and heat.</p>
+          <p>A star shines until its fuel runs out. The Sun is a star: the closest one to us, about 150 million kilometres away. Its light takes about 8 minutes to reach Earth. The next nearest star, Proxima Centauri, is <strong>4.24 light-years</strong> away. One light-year is about 9.46 trillion kilometres.</p>
+          <p>Every star you see at night is far brighter than it looks. Distance dims it: a star like the Sun would be hard to see from even a few light-years away.</p>
+        </div>
+        <figure class="reveal media">
+          <img src="assets/nebula.jpg" alt="A colourful nebula with bright newborn stars, rendered as an illustration" width="560" height="373" loading="lazy">
+          <figcaption>Stars form inside clouds of gas and dust called nebulae.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap cards-3">
+        <article class="card reveal">
+          <span class="card-no">A</span>
+          <h3>Held by gravity</h3>
+          <p>A star is a huge ball of hot gas. Gravity holds it together and squeezes its core.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-no">B</span>
+          <h3>Powered by fusion</h3>
+          <p>In the core, hydrogen fuses into helium. That is where the light comes from.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-no">C</span>
+          <h3>Measured in light</h3>
+          <p>Astronomers read a star's colour and brightness to learn its temperature, size and age.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Colours -->
+    <section class="section alt" id="colours" aria-labelledby="colours-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">02 — Colour and heat</p>
+          <h2 id="colours-title">Colour tells you the <em>temperature</em>.</h2>
+          <p>Hot stars glow blue-white. Cool stars glow orange-red. Astronomers sort stars into seven spectral classes, from hottest to coolest: <strong>O B A F G K M</strong>. Our Sun is class G.</p>
+        </div>
+        <ul class="spectral reveal" aria-label="Star spectral classes from hottest to coolest">
+          <li class="sp sp-o">
+            <span class="sp-class">O</span>
+            <span class="sp-dot" aria-hidden="true"></span>
+            <span class="sp-temp">over 30,000 K</span>
+            <span class="sp-note">Blue-violet. Very hot, massive and rare.</span>
+          </li>
+          <li class="sp sp-b">
+            <span class="sp-class">B</span>
+            <span class="sp-dot" aria-hidden="true"></span>
+            <span class="sp-temp">10,000–30,000 K</span>
+            <span class="sp-note">Blue-white. Bright and short-lived.</span>
+          </li>
+          <li class="sp sp-a">
+            <span class="sp-class">A</span>
+            <span class="sp-dot" aria-hidden="true"></span>
+            <span class="sp-temp">7,500–10,000 K</span>
+            <span class="sp-note">White. Example: Sirius, the brightest star in the night sky.</span>
+          </li>
+          <li class="sp sp-f">
+            <span class="sp-class">F</span>
+            <span class="sp-dot" aria-hidden="true"></span>
+            <span class="sp-temp">6,000–7,500 K</span>
+            <span class="sp-note">Yellow-white.</span>
+          </li>
+          <li class="sp sp-g">
+            <span class="sp-class">G</span>
+            <span class="sp-dot" aria-hidden="true"></span>
+            <span class="sp-temp">5,200–6,000 K</span>
+            <span class="sp-note">Yellow. Example: the Sun, about 5,800 K.</span>
+          </li>
+          <li class="sp sp-k">
+            <span class="sp-class">K</span>
+            <span class="sp-dot" aria-hidden="true"></span>
+            <span class="sp-temp">3,700–5,200 K</span>
+            <span class="sp-note">Orange. Example: Arcturus.</span>
+          </li>
+          <li class="sp sp-m">
+            <span class="sp-class">M</span>
+            <span class="sp-dot" aria-hidden="true"></span>
+            <span class="sp-temp">2,400–3,700 K</span>
+            <span class="sp-note">Red. Example: Betelgeuse, a red supergiant in Orion.</span>
+          </li>
+        </ul>
+        <p class="footnote reveal">K means kelvin. 0 K is −273.15 °C, so the Sun's surface at about 5,800 K is roughly 5,500 °C.</p>
+      </div>
+    </section>
+
+    <!-- Life -->
+    <section class="section" id="life" aria-labelledby="life-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">03 — A star's life</p>
+          <h2 id="life-title">Born in a cloud, <em>framed by mass</em>.</h2>
+          <p>A star's mass decides how it lives and how it ends. Low-mass stars live for billions of years. Massive stars burn fast and die in a supernova.</p>
+        </div>
+
+        <ol class="steps reveal">
+          <li>
+            <span class="step-no">1</span>
+            <h3>Nebula</h3>
+            <p>A cold cloud of gas and dust. A push — like a nearby supernova — makes part of it collapse under gravity.</p>
+          </li>
+          <li>
+            <span class="step-no">2</span>
+            <h3>Protostar</h3>
+            <p>The collapsing centre heats up. It is not a true star yet: fusion has not started.</p>
+          </li>
+          <li>
+            <span class="step-no">3</span>
+            <h3>Main sequence</h3>
+            <p>Hydrogen fusion begins and the star settles into a long, stable phase. This is where most stars spend most of their lives. The Sun is here now, at about 4.6 billion years old.</p>
+          </li>
+        </ol>
+
+        <div class="branches">
+          <article class="branch reveal">
+            <p class="branch-tag">Sun-like stars · up to about 8 Suns in mass</p>
+            <h3 class="branch-title">Red giant → white dwarf</h3>
+            <ol class="path">
+              <li><strong>Red giant.</strong> The core runs out of hydrogen. The star swells and its outer layers cool and turn red.</li>
+              <li><strong>Planetary nebula.</strong> The outer layers drift away as a glowing shell of gas.</li>
+              <li><strong>White dwarf.</strong> A hot, dense core about the size of Earth. It slowly cools and fades over billions of years.</li>
+            </ol>
+            <p class="branch-end">The Sun will follow this path. It is about halfway through its life.</p>
+          </article>
+          <article class="branch reveal">
+            <p class="branch-tag">Massive stars · more than about 8 Suns in mass</p>
+            <h3 class="branch-title">Supergiant → supernova</h3>
+            <ol class="path">
+              <li><strong>Red supergiant.</strong> The star swells much larger and fuses heavier elements, up to iron.</li>
+              <li><strong>Supernova.</strong> Fusion stops releasing energy. The core collapses and the star explodes, outshining a whole galaxy for a short time.</li>
+              <li><strong>Neutron star or black hole.</strong> What is left is an extremely dense neutron star, or a black hole if the core was heavy enough.</li>
+            </ol>
+            <p class="branch-end">The heavy elements in planets and in us were made in stars and spread by supernovae.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Constellations -->
+    <section class="section alt" id="sky" aria-labelledby="sky-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">04 — Finding your way</p>
+          <h2 id="sky-title">Five patterns to <em>start with</em>.</h2>
+          <p>Constellations are star patterns as seen from Earth. The stars in one pattern are usually far apart in space. The drawings below are simplified.</p>
+        </div>
+
+        <div class="const-grid">
+          <article class="const reveal">
+            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Simple line drawing of Orion">
+              <g stroke="rgba(238,241,248,.45)" stroke-width="1" fill="none">
+                <path d="M60 30L140 34M60 30L84 70M140 34L116 74M84 70L100 72L116 74M84 70L74 112M116 74L140 110M74 112L140 110"/>
+              </g>
+              <g fill="#eef1f8">
+                <circle cx="60" cy="30" r="4" fill="#ffb46b"/><circle cx="140" cy="34" r="2.6"/>
+                <circle cx="84" cy="70" r="2.4"/><circle cx="100" cy="72" r="2.4"/><circle cx="116" cy="74" r="2.4"/>
+                <circle cx="74" cy="112" r="2.6"/><circle cx="140" cy="110" r="3.4" fill="#cad7ff"/>
+              </g>
+            </svg>
+            <h3>Orion</h3>
+            <p class="const-meta">Winter evenings · visible worldwide</p>
+            <p>Look for three stars in a straight row — Orion's belt. The orange star Betelgeuse marks one shoulder, the blue-white Rigel one foot. The belt points down to Sirius, the brightest star in the night sky.</p>
+          </article>
+
+          <article class="const reveal">
+            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Simple line drawing of the Big Dipper in Ursa Major">
+              <g stroke="rgba(238,241,248,.45)" stroke-width="1" fill="none">
+                <path d="M170 40L150 52L130 48L110 45M110 45L88 42L82 68L104 74Z"/>
+              </g>
+              <g fill="#eef1f8">
+                <circle cx="170" cy="40" r="2.6"/><circle cx="150" cy="52" r="2.6"/><circle cx="130" cy="48" r="2.6"/>
+                <circle cx="110" cy="45" r="2.6"/><circle cx="88" cy="42" r="2.6"/><circle cx="82" cy="68" r="2.6"/><circle cx="104" cy="74" r="2.6"/>
+              </g>
+            </svg>
+            <h3>Ursa Major</h3>
+            <p class="const-meta">Northern sky · all year in the north</p>
+            <p>The seven bright stars of the Big Dipper form the best-known part. Draw a line through the two stars at the end of the bowl and it points to Polaris, the North Star.</p>
+          </article>
+
+          <article class="const reveal">
+            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Simple line drawing of Cassiopeia as a W">
+              <g stroke="rgba(238,241,248,.45)" stroke-width="1" fill="none">
+                <path d="M20 90L55 45L95 80L135 40L175 85"/>
+              </g>
+              <g fill="#eef1f8">
+                <circle cx="20" cy="90" r="3"/><circle cx="55" cy="45" r="3"/><circle cx="95" cy="80" r="3"/>
+                <circle cx="135" cy="40" r="3"/><circle cx="175" cy="85" r="3"/>
+              </g>
+            </svg>
+            <h3>Cassiopeia</h3>
+            <p class="const-meta">Northern sky · opposite the Big Dipper</p>
+            <p>Five bright stars make a clear W or M. On autumn and winter evenings it sits high in the north, on the other side of Polaris from the Big Dipper.</p>
+          </article>
+
+          <article class="const reveal">
+            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Simple line drawing of Cygnus, the swan">
+              <g stroke="rgba(238,241,248,.45)" stroke-width="1" fill="none">
+                <path d="M100 18L100 70L70 122M35 48L100 70L165 92"/>
+              </g>
+              <g fill="#eef1f8">
+                <circle cx="100" cy="18" r="3.4"/><circle cx="100" cy="70" r="2.6"/><circle cx="70" cy="122" r="2.6"/>
+                <circle cx="35" cy="48" r="2.6"/><circle cx="165" cy="92" r="2.6"/>
+              </g>
+            </svg>
+            <h3>Cygnus</h3>
+            <p class="const-meta">Summer and autumn evenings · north</p>
+            <p>The swan flies along the Milky Way, shaped like a cross. Its brightest star, Deneb, is one corner of the Summer Triangle with Vega and Altair.</p>
+          </article>
+
+          <article class="const reveal">
+            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Simple line drawing of Scorpius with a curved tail">
+              <g stroke="rgba(238,241,248,.45)" stroke-width="1" fill="none">
+                <path d="M40 40L60 35L75 45L88 55L105 70L120 90L115 112L95 124L72 118L58 105"/>
+              </g>
+              <g fill="#eef1f8">
+                <circle cx="40" cy="40" r="2.6"/><circle cx="60" cy="35" r="2.6"/><circle cx="75" cy="45" r="2.6"/>
+                <circle cx="88" cy="55" r="4" fill="#ffb46b"/><circle cx="105" cy="70" r="2.6"/><circle cx="120" cy="90" r="2.6"/>
+                <circle cx="115" cy="112" r="2.6"/><circle cx="95" cy="124" r="2.6"/><circle cx="72" cy="118" r="2.6"/><circle cx="58" cy="105" r="2.6"/>
+              </g>
+            </svg>
+            <h3>Scorpius</h3>
+            <p class="const-meta">Best from the south · low in the south in northern summer</p>
+            <p>A curved hook of stars with a red heart: Antares, a red supergiant. From southern countries it passes overhead in winter; from Europe it stays low on summer nights.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Look up -->
+    <section class="section" id="look-up" aria-labelledby="lookup-title">
+      <div class="wrap split reverse">
+        <figure class="reveal media">
+          <img src="assets/look-up.jpg" alt="A person on a hill at night looking up at the Milky Way over a still lake, rendered as an illustration" width="560" height="373" loading="lazy">
+          <figcaption>The best equipment is a dark place and a little patience.</figcaption>
+        </figure>
+        <div class="reveal">
+          <p class="kicker">05 — Look up tonight</p>
+          <h2 id="lookup-title">Six steps to a <em>better sky</em>.</h2>
+          <ol class="tips">
+            <li><strong>Get away from lights.</strong> A park, a hill or a village edge. Even a short drive from street lamps helps a lot.</li>
+            <li><strong>Give your eyes time.</strong> Full adaptation takes about 20–30 minutes. One look at a phone screen resets it.</li>
+            <li><strong>Check the Moon.</strong> Around new moon the sky is darkest. A full Moon washes out faint stars, but it is a great target too.</li>
+            <li><strong>Use red light.</strong> A red flashlight lets you read a map without ruining your night vision.</li>
+            <li><strong>Bring a star map.</strong> A free sky app or a printed chart helps you name what you find.</li>
+            <li><strong>Watch for steady lights.</strong> Planets shine with a steady light. Stars usually twinkle.</li>
+          </ol>
+          <p class="footnote">In the northern hemisphere, face south for Orion and Scorpius. Face north for Ursa Major and Cassiopeia. In the southern hemisphere, look up and around: Orion appears upside down.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="section alt" id="quiz" aria-labelledby="quiz-title">
+      <div class="wrap narrow">
+        <div class="section-head reveal">
+          <p class="kicker">06 — Test yourself</p>
+          <h2 id="quiz-title">Three quick <em>questions</em>.</h2>
+          <p>Pick an answer for each. The right one lights up, with a short note.</p>
+        </div>
+
+        <div class="quiz reveal" id="quiz">
+          <div class="quiz-bar">
+            <span>Score: <strong id="quiz-score" aria-live="polite">0 / 3</strong></span>
+            <button class="quiz-reset" id="quiz-reset" type="button">Try again</button>
+          </div>
+
+          <fieldset class="question" data-answer="1" data-why="Stars shine because hydrogen fuses into helium in the core, releasing energy as light and heat.">
+            <legend><span>1</span> What makes a star shine?</legend>
+            <div class="options">
+              <button class="option" type="button">It burns like coal</button>
+              <button class="option" type="button">Hydrogen fuses into helium in its core</button>
+              <button class="option" type="button">It reflects light from nearby planets</button>
+            </div>
+            <p class="reply" hidden></p>
+          </fieldset>
+
+          <fieldset class="question" data-answer="0" data-why="Blue light comes from the hottest stars (class O, over 30,000 K). Red stars are the coolest.">
+            <legend><span>2</span> Which star colour is the hottest?</legend>
+            <div class="options">
+              <button class="option" type="button">Blue</button>
+              <button class="option" type="button">Yellow</button>
+              <button class="option" type="button">Red</button>
+            </div>
+            <p class="reply" hidden></p>
+          </fieldset>
+
+          <fieldset class="question" data-answer="2" data-why="The Sun will swell into a red giant, shed its outer layers, and leave behind a white dwarf core.">
+            <legend><span>3</span> What will the Sun become at the end of its life?</legend>
+            <div class="options">
+              <button class="option" type="button">A supernova and a black hole</button>
+              <button class="option" type="button">A blue supergiant</button>
+              <button class="option" type="button">A white dwarf, left by a red giant</button>
+            </div>
+            <p class="reply" hidden></p>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <div>
+        <p class="foot-brand"><span aria-hidden="true">✦</span> Stars</p>
+        <p class="foot-note">A small guide to the night sky. Facts follow NASA and ESA education pages. Photos are AI illustrations.</p>
+      </div>
+      <div class="foot-right">
+        <p>© <span id="year">2026</span> Stars</p>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
