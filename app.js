@@ -4,24 +4,52 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Mobil menü */
+  /* Mobile menu */
   var toggle = document.getElementById("menu-toggle");
   var nav = document.getElementById("site-nav");
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+    var setMenu = function (open) {
+      nav.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+    };
+    toggle.addEventListener("click", function () {
+      setMenu(!nav.classList.contains("open"));
     });
     nav.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+      if (e.target.tagName === "A") setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        setMenu(false);
+        toggle.focus();
       }
     });
   }
 
-  /* Kaydırmalı görünme */
+  /* Header state + reading progress */
+  var head = document.querySelector(".site-head");
+  var bar = document.getElementById("progress");
+  var ticking = false;
+  var onScroll = function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (head) head.classList.toggle("scrolled", y > 24);
+      if (bar) {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var p = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
+        bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      }
+      ticking = false;
+    });
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+
+  /* Reveal on scroll */
   var items = document.querySelectorAll(".reveal");
   if (reduce || !("IntersectionObserver" in window)) {
     Array.prototype.forEach.call(items, function (el) { el.classList.add("in"); });
@@ -37,13 +65,18 @@
     Array.prototype.forEach.call(items, function (el) { io.observe(el); });
   }
 
-  /* Hero görseli üzerinde parıldayan yıldızlar */
+  /* Twinkling stars over the hero image */
   var canvas = document.getElementById("starfield");
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext("2d");
     var stars = [];
     var W = 0;
     var H = 0;
+    var lastT = 0;
+    var nextMeteor = -1;
+    var meteor = null;
+    var rafId = 0;
+    var heroVisible = true;
 
     var seed = function () {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -66,6 +99,7 @@
     };
 
     var draw = function (t) {
+      lastT = t;
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < stars.length; i++) {
         var st = stars[i];
@@ -75,18 +109,77 @@
         ctx.fillStyle = "rgba(255,255,255," + a.toFixed(3) + ")";
         ctx.fill();
       }
+      if (reduce) return;
+
+      if (!meteor) {
+        if (nextMeteor < 0) nextMeteor = t + 4000 + Math.random() * 3000;
+        else if (t > nextMeteor) {
+          var dx = 110 + Math.random() * 150;
+          meteor = {
+            x: W * (0.2 + Math.random() * 0.65),
+            y: H * (0.04 + Math.random() * 0.3),
+            dx: dx,
+            dy: dx * 0.45,
+            dur: 520 + Math.random() * 320,
+            t0: t
+          };
+        }
+      }
+      if (meteor) {
+        var p = (t - meteor.t0) / meteor.dur;
+        if (p >= 1) {
+          meteor = null;
+          nextMeteor = t + 7000 + Math.random() * 8000;
+        } else if (p >= 0) {
+          var hx = meteor.x + meteor.dx * p;
+          var hy = meteor.y + meteor.dy * p;
+          var tx = hx - meteor.dx * 0.22;
+          var ty = hy - meteor.dy * 0.22;
+          var g = ctx.createLinearGradient(hx, hy, tx, ty);
+          g.addColorStop(0, "rgba(255,255,255," + (0.85 * Math.sin(Math.PI * p)).toFixed(3) + ")");
+          g.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.strokeStyle = g;
+          ctx.lineWidth = 1.5;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(hx, hy);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+        }
+      }
     };
 
     var loop = function (t) {
       draw(t);
-      window.requestAnimationFrame(loop);
+      rafId = window.requestAnimationFrame(loop);
+    };
+    var start = function () {
+      if (rafId || reduce) return;
+      rafId = window.requestAnimationFrame(loop);
+    };
+    var stop = function () {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
     };
 
     seed();
     if (reduce) {
       draw(0);
     } else {
-      window.requestAnimationFrame(loop);
+      start();
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          heroVisible = entries[0].isIntersecting;
+          if (heroVisible && !document.hidden) start();
+          else stop();
+        }).observe(canvas);
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) stop();
+        else if (heroVisible) start();
+      });
     }
 
     var timer;
@@ -94,21 +187,37 @@
       window.clearTimeout(timer);
       timer = window.setTimeout(function () {
         seed();
-        draw(0);
+        draw(reduce ? 0 : (window.performance ? window.performance.now() : lastT));
       }, 150);
     });
   }
 
-  /* Test */
+  /* Quiz */
   var quiz = document.getElementById("quiz-box");
   if (quiz) {
     var scoreEl = document.getElementById("quiz-score");
     var resetEl = document.getElementById("quiz-reset");
+    var doneEl = document.getElementById("quiz-done");
     var questions = Array.prototype.slice.call(quiz.querySelectorAll(".question"));
     var right = 0;
+    var answered = 0;
+    var notes = [
+      "Hiç doğru yok. Yukarıdaki bölümlere bir göz at, sonra yeniden dene.",
+      "Bir doğru. İyi bir başlangıç; bir kez daha dene.",
+      "İki doğru. Neredeyse tamam.",
+      "Üçü de doğru. Artık gökyüzüne farklı bir gözle bakacaksın."
+    ];
 
     var showScore = function () {
       if (scoreEl) scoreEl.textContent = right + " / " + questions.length;
+      if (doneEl) {
+        var all = answered === questions.length;
+        doneEl.hidden = !all;
+        if (all) {
+          doneEl.textContent = notes[Math.min(right, notes.length - 1)];
+          doneEl.classList.toggle("perfect", right === questions.length);
+        }
+      }
     };
 
     questions.forEach(function (q) {
@@ -120,14 +229,17 @@
         btn.addEventListener("click", function () {
           if (q.classList.contains("done")) return;
           q.classList.add("done");
+          answered++;
           options.forEach(function (b) { b.disabled = true; });
           if (i === answer) {
             right++;
             btn.classList.add("right");
+            reply.classList.add("ok");
             reply.textContent = "Doğru. " + q.dataset.why;
           } else {
             btn.classList.add("wrong");
             options[answer].classList.add("right");
+            reply.classList.add("no");
             reply.textContent = "Olmadı. " + q.dataset.why;
           }
           reply.hidden = false;
@@ -139,6 +251,7 @@
     if (resetEl) {
       resetEl.addEventListener("click", function () {
         right = 0;
+        answered = 0;
         questions.forEach(function (q) {
           q.classList.remove("done");
           Array.prototype.forEach.call(q.querySelectorAll(".option"), function (b) {
@@ -148,6 +261,7 @@
           var reply = q.querySelector(".reply");
           reply.hidden = true;
           reply.textContent = "";
+          reply.classList.remove("ok", "no");
         });
         showScore();
       });
@@ -156,7 +270,7 @@
     showScore();
   }
 
-  /* Alt bilgide yıl */
+  /* Footer year */
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 })();
