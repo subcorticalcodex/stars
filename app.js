@@ -1,4 +1,4 @@
-/* Yıldızlar — mobil menü, kaydırmalı görünme, parıldayan yıldızlar, test. */
+/* Stars — mobile menu, reveal on scroll, twinkling stars, quiz. */
 (function () {
   "use strict";
 
@@ -11,7 +11,7 @@
     var setMenu = function (open) {
       nav.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     };
     toggle.addEventListener("click", function () {
       setMenu(!nav.classList.contains("open"));
@@ -202,10 +202,10 @@
     var right = 0;
     var answered = 0;
     var notes = [
-      "Hiç doğru yok. Yukarıdaki bölümlere bir göz at, sonra yeniden dene.",
-      "Bir doğru. İyi bir başlangıç; bir kez daha dene.",
-      "İki doğru. Neredeyse tamam.",
-      "Üçü de doğru. Artık gökyüzüne farklı bir gözle bakacaksın."
+      "No correct answers yet. Take a look at the sections above, then try again.",
+      "One correct. A good start; try once more.",
+      "Two correct. Almost there.",
+      "All three correct. You will look at the sky with different eyes now."
     ];
 
     var showScore = function () {
@@ -235,12 +235,12 @@
             right++;
             btn.classList.add("right");
             reply.classList.add("ok");
-            reply.textContent = "Doğru. " + q.dataset.why;
+            reply.textContent = "Correct. " + q.dataset.why;
           } else {
             btn.classList.add("wrong");
             options[answer].classList.add("right");
             reply.classList.add("no");
-            reply.textContent = "Olmadı. " + q.dataset.why;
+            reply.textContent = "Not quite. " + q.dataset.why;
           }
           reply.hidden = false;
           showScore();
