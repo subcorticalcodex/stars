@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yıldızlar — Gece gökyüzü için kısa bir rehber</title>
-  <meta name="description" content="Yıldız nedir, neden parlar, rengi sıcaklığını nasıl gösterir, nasıl doğar ve ölür? Türkçe, sade bir gece gökyüzü rehberi ve bu gece birkaç yıldız bulmanın yolu.">
+  <title>Stars — A short guide to the night sky</title>
+  <meta name="description" content="What is a star, why does it shine, what does its colour say about its temperature, and how is it born and how does it die? A plain-English guide to the night sky, and how to find a few stars tonight.">
   <meta name="theme-color" content="#04060d">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="tr_TR">
-  <meta property="og:site_name" content="Yıldızlar">
-  <meta property="og:title" content="Yıldızlar — Gece gökyüzü için kısa bir rehber">
-  <meta property="og:description" content="Yıldızlar neden parlar, renkleri ne anlatır ve bu gece birkaçını nasıl bulursun? Türkçe, sade bir gece gökyüzü rehberi.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Stars">
+  <meta property="og:title" content="Stars — A short guide to the night sky">
+  <meta property="og:description" content="Why do stars shine, what do their colours mean and how do you find a few tonight? A plain-English guide to the night sky.">
   <meta property="og:url" content="https://subcorticalcodex.github.io/stars/">
   <meta property="og:image" content="https://subcorticalcodex.github.io/stars/assets/hero.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,24 +22,24 @@
 </head>
 <body>
   <div class="progress" id="progress" aria-hidden="true"></div>
-  <a class="skip" href="#main">İçeriğe geç</a>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-head" id="top">
     <div class="wrap head-row">
-      <a class="brand" href="#top" aria-label="Yıldızlar — başa dön">
+      <a class="brand" href="#top" aria-label="Stars — back to top">
         <span class="brand-mark" aria-hidden="true">✦</span>
-        <span class="brand-name">Yıldızlar</span>
+        <span class="brand-name">Stars</span>
       </a>
-      <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menüyü aç">
+      <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
-      <nav class="site-nav" id="site-nav" aria-label="Ana menü">
-        <a href="#learn">Yıldız nedir</a>
-        <a href="#colours">Renkler</a>
-        <a href="#life">Yaşam</a>
-        <a href="#sky">Takımyıldızlar</a>
-        <a href="#look-up">Gökyüzüne bak</a>
-        <a class="nav-cta" href="#quiz">Test</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main menu">
+        <a href="#learn">What is a star</a>
+        <a href="#colours">Colours</a>
+        <a href="#life">Life</a>
+        <a href="#sky">Constellations</a>
+        <a href="#look-up">Look up</a>
+        <a class="nav-cta" href="#quiz">Quiz</a>
       </nav>
     </div>
   </header>
@@ -47,189 +47,189 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-img" src="assets/hero.webp" alt="Sahil otları, NASA'nın Kennedy Uzay Merkezi kıyısında gece gökyüzünü ve Samanyolu'nu çerçeveliyor" width="1000" height="666" fetchpriority="high">
+      <img class="hero-img" src="assets/hero.webp" alt="Beach grass frames the night sky and the Milky Way on the coast of NASA's Kennedy Space Center" width="1000" height="666" fetchpriority="high">
       <canvas id="starfield" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-fade" aria-hidden="true"></div>
       <div class="wrap hero-content">
-        <p class="kicker">Gece gökyüzüne kısa bir bakış</p>
-        <h1 id="hero-title">Gökteki her parıltı<br>bir <em>güneş</em>.</h1>
-        <p class="hero-lede">Çıplak gözle gördüğün yıldızların çoğu bizden yüzlerce ışık yılı uzakta. Bu sayfa yıldızların ne olduğunu, neden parladığını ve bu gece birkaçını nasıl bulacağını anlatır. Teleskop gerekmez.</p>
+        <p class="kicker">A quick look at the night sky</p>
+        <h1 id="hero-title">Every point of light<br>is a <em>sun</em>.</h1>
+        <p class="hero-lede">Most stars you can see with the naked eye are hundreds of light years away. This page explains what stars are, why they shine and how to find a few of them tonight. No telescope needed.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#learn">Öğrenmeye başla</a>
-          <a class="btn btn-ghost" href="#quiz">Testi çöz</a>
+          <a class="btn btn-gold" href="#learn">Start learning</a>
+          <a class="btn btn-ghost" href="#quiz">Take the quiz</a>
         </div>
       </div>
       <div class="wrap hero-stats">
         <div class="stat">
-          <strong>100–400 milyar</strong>
-          <span>Samanyolu'ndaki yıldız sayısı</span>
+          <strong>100–400 billion</strong>
+          <span>Stars in the Milky Way</span>
         </div>
         <div class="stat">
-          <strong>4,24 ışık yılı</strong>
-          <span>Güneş'ten sonra en yakın yıldız: Proxima Centauri</span>
+          <strong>4.24 light years</strong>
+          <span>The nearest star after the Sun: Proxima Centauri</span>
         </div>
         <div class="stat">
-          <strong>≈ 5.800 K</strong>
-          <span>Güneş'in görünen yüzey sıcaklığı</span>
+          <strong>≈ 5,800 K</strong>
+          <span>The Sun's visible surface temperature</span>
         </div>
       </div>
     </section>
 
-    <!-- Yıldız nedir -->
+    <!-- What is a star -->
     <section class="section" id="learn" aria-labelledby="learn-title">
       <div class="wrap split">
         <div class="reveal">
-          <p class="kicker">01 — Temel bilgi</p>
-          <h2 id="learn-title">Yıldız, kendi ışığını üreten <em>sıcak gaz kütlesi</em>.</h2>
-          <p>Yıldızların neredeyse tamamı hidrojen ve helyumdan oluşur. Kendi kütle çekimleri bu gazı içe doğru sıkıştırır. Merkez yeterince ısınıp yoğunlaşınca hidrojen atom çekirdekleri birleşip helyuma dönüşür. Bu olaya <strong>çekirdek kaynaşması</strong> (füzyon) denir ve açığa büyük bir enerji çıkar: ışık ile ısı.</p>
-          <p>Yıldız, yakıtı bitene kadar parlar. Güneş de bir yıldızdır ve bize en yakınıdır: yaklaşık 150 milyon kilometre uzakta. Işığı Dünya'ya yaklaşık 8 dakikada ulaşır. Sıradaki komşumuz Proxima Centauri ise <strong>4,24 ışık yılı</strong> ötededir. Bir ışık yılı yaklaşık 9,46 trilyon kilometredir.</p>
-          <p>Gece gökyüzünde gördüğün her yıldız, göründüğünden çok daha parlaktır. Uzaklık onu söndürür: Güneş gibi bir yıldız, birkaç ışık yılı öteden gözle zor seçilir.</p>
+          <p class="kicker">01 — The basics</p>
+          <h2 id="learn-title">A star is a <em>hot ball of gas</em> that makes its own light.</h2>
+          <p>Stars are almost entirely hydrogen and helium. Their own gravity squeezes this gas inward. When the core gets hot and dense enough, hydrogen nuclei fuse into helium. This is called <strong>nuclear fusion</strong>, and it releases a huge amount of energy: light and heat.</p>
+          <p>A star shines until its fuel runs out. The Sun is a star too, and it is the nearest one to us: about 150 million kilometres away. Its light takes about 8 minutes to reach Earth. Our next nearest neighbour, Proxima Centauri, is <strong>4.24 light years</strong> away. One light year is about 9.46 trillion kilometres.</p>
+          <p>Every star you see at night is far brighter than it looks. Distance dims it: a star like the Sun is hard to pick out from a few light years away.</p>
         </div>
         <figure class="reveal media">
-          <img src="assets/nebula.webp" alt="Kozmik Gül yıldız oluşum bölgesinin kızılötesi görüntüsü: turuncu ve yeşil toz bulutlarının içinde parlayan yeni doğmuş yıldızlar" width="560" height="560" loading="lazy">
-          <figcaption>Kozmik Gül: yeni doğan yıldızların içinde parladığı yıldız oluşum bölgesi. WISE teleskobunun kızılötesi görüntüsü. Kaynak: NASA/JPL-Caltech/UCLA</figcaption>
+          <img src="assets/nebula.webp" alt="Infrared image of the Cosmic Rose star-forming region: newborn stars shining inside orange and green dust clouds" width="560" height="560" loading="lazy">
+          <figcaption>The Cosmic Rose: a star-forming region where newborn stars shine inside clouds of dust. Infrared image from the WISE telescope. Credit: NASA/JPL-Caltech/UCLA</figcaption>
         </figure>
       </div>
       <div class="wrap cards-3">
         <article class="card reveal">
           <span class="card-no">A</span>
-          <h3>Çekimle bir arada</h3>
-          <p>Yıldız, kendi kütle çekimiyle tutunan dev bir sıcak gaz topudur. Çekim, merkezini sıkıştırır.</p>
+          <h3>Held by gravity</h3>
+          <p>A star is a huge ball of hot gas held together by its own gravity. Gravity squeezes its core.</p>
         </article>
         <article class="card reveal">
           <span class="card-no">B</span>
-          <h3>Enerjisi füzyondan</h3>
-          <p>Merkezde hidrojen helyuma dönüşür. Işık da ısı da buradan gelir.</p>
+          <h3>Powered by fusion</h3>
+          <p>Hydrogen turns into helium in the core. Light and heat come from there.</p>
         </article>
         <article class="card reveal">
           <span class="card-no">C</span>
-          <h3>Işığıyla okunur</h3>
-          <p>Gökbilimciler rengine ve parlaklığına bakarak yıldızın sıcaklığını, boyutunu ve yaşını çıkarır.</p>
+          <h3>Read through its light</h3>
+          <p>Astronomers use a star's colour and brightness to work out its temperature, size and age.</p>
         </article>
       </div>
     </section>
 
-    <!-- Renkler -->
+    <!-- Colours -->
     <section class="section alt" id="colours" aria-labelledby="colours-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">02 — Renk ve sıcaklık</p>
-          <h2 id="colours-title">Rengi sana <em>sıcaklığını</em> söyler.</h2>
-          <p>Sıcak yıldızlar mavi-beyaz, soğuk yıldızlar kızıl-turuncu parlar. Gökbilimciler yıldızları en sıcaktan en soğuğa doğru yedi tayf sınıfına ayırır: <strong>O B A F G K M</strong>. Güneş, G sınıfına girer.</p>
+          <p class="kicker">02 — Colour and temperature</p>
+          <h2 id="colours-title">Its colour tells you its <em>temperature</em>.</h2>
+          <p>Hot stars shine blue-white; cool stars shine red-orange. Astronomers sort stars from hottest to coolest into seven spectral classes: <strong>O B A F G K M</strong>. The Sun is a G star.</p>
         </div>
-        <ul class="spectral reveal" aria-label="Yıldız tayf sınıfları, en sıcaktan en soğuğa">
+        <ul class="spectral reveal" aria-label="Star spectral classes, hottest to coolest">
           <li class="sp sp-o">
             <span class="sp-class">O</span>
             <span class="sp-dot" aria-hidden="true"></span>
-            <span class="sp-temp">30.000 K üstü</span>
-            <span class="sp-note">Mavi-mor. Çok sıcak, çok büyük ve seyrek.</span>
+            <span class="sp-temp">above 30,000 K</span>
+            <span class="sp-note">Blue-violet. Very hot, very large and rare.</span>
           </li>
           <li class="sp sp-b">
             <span class="sp-class">B</span>
             <span class="sp-dot" aria-hidden="true"></span>
-            <span class="sp-temp">10.000–30.000 K</span>
-            <span class="sp-note">Mavi-beyaz. Parlak ama kısa ömürlü.</span>
+            <span class="sp-temp">10,000–30,000 K</span>
+            <span class="sp-note">Blue-white. Bright but short-lived.</span>
           </li>
           <li class="sp sp-a">
             <span class="sp-class">A</span>
             <span class="sp-dot" aria-hidden="true"></span>
-            <span class="sp-temp">7.500–10.000 K</span>
-            <span class="sp-note">Beyaz. Örnek: gece gökyüzünün en parlak yıldızı Sirius A. Sirius aslında iki yıldızlı bir sistemdir.</span>
+            <span class="sp-temp">7,500–10,000 K</span>
+            <span class="sp-note">White. Example: Sirius A, the brightest star in the night sky. Sirius is actually a two-star system.</span>
           </li>
           <li class="sp sp-f">
             <span class="sp-class">F</span>
             <span class="sp-dot" aria-hidden="true"></span>
-            <span class="sp-temp">6.000–7.500 K</span>
-            <span class="sp-note">Sarı-beyaz.</span>
+            <span class="sp-temp">6,000–7,500 K</span>
+            <span class="sp-note">Yellow-white.</span>
           </li>
           <li class="sp sp-g">
             <span class="sp-class">G</span>
             <span class="sp-dot" aria-hidden="true"></span>
-            <span class="sp-temp">5.200–6.000 K</span>
-            <span class="sp-note">Sarı. Örnek: Güneş, yaklaşık 5.800 K.</span>
+            <span class="sp-temp">5,200–6,000 K</span>
+            <span class="sp-note">Yellow. Example: the Sun, about 5,800 K.</span>
           </li>
           <li class="sp sp-k">
             <span class="sp-class">K</span>
             <span class="sp-dot" aria-hidden="true"></span>
-            <span class="sp-temp">3.700–5.200 K</span>
-            <span class="sp-note">Turuncu. Örnek: Arcturus.</span>
+            <span class="sp-temp">3,700–5,200 K</span>
+            <span class="sp-note">Orange. Example: Arcturus.</span>
           </li>
           <li class="sp sp-m">
             <span class="sp-class">M</span>
             <span class="sp-dot" aria-hidden="true"></span>
-            <span class="sp-temp">2.400–3.700 K</span>
-            <span class="sp-note">Kırmızı. Örnek: Orion'daki kızıl üstdev Betelgeuse.</span>
+            <span class="sp-temp">2,400–3,700 K</span>
+            <span class="sp-note">Red. Example: Betelgeuse, the red supergiant in Orion.</span>
           </li>
         </ul>
-        <p class="footnote reveal">K, kelvin demektir. 0 K, −273,15 °C'dir; yani yüzeyi 5.800 K olan Güneş'in yüzeyi yaklaşık 5.500 °C'dir.</p>
+        <p class="footnote reveal">K stands for kelvin. 0 K is −273.15 °C, so the Sun's 5,800 K surface is about 5,500 °C.</p>
       </div>
     </section>
 
-    <!-- Yaşam -->
+    <!-- Life -->
     <section class="section" id="life" aria-labelledby="life-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">03 — Yıldızın yaşamı</p>
-          <h2 id="life-title">Kaderini <em>kütlesi</em> belirler.</h2>
-          <p>Bir yıldızın kütlesi, nasıl yaşayacağını ve nasıl öleceğini belirler. Küçük kütleli yıldızlar milyarlarca yıl yaşar. Ağır olanlar ise hızla yanar ve bir süpernovayla dağılır.</p>
+          <p class="kicker">03 — The life of a star</p>
+          <h2 id="life-title">Its <em>mass</em> decides its fate.</h2>
+          <p>A star's mass decides how it lives and how it dies. Low-mass stars live for billions of years. Heavy stars burn fast and blow apart as a supernova.</p>
         </div>
 
         <ol class="steps reveal">
           <li>
             <span class="step-no">1</span>
-            <h3>Bulutsu</h3>
-            <p>Soğuk gaz ve toz bulutu. Yakındaki bir süpernova gibi bir itiş, bulutun bir kısmını kendi çekimi altında çökertir.</p>
+            <h3>Nebula</h3>
+            <p>A cold cloud of gas and dust. A push from nearby, such as a supernova, makes part of the cloud collapse under its own gravity.</p>
           </li>
           <li>
             <span class="step-no">2</span>
-            <h3>Ön yıldız</h3>
-            <p>Çöken merkez ısınır. Henüz gerçek bir yıldız değildir; füzyon başlamamıştır.</p>
+            <h3>Protostar</h3>
+            <p>The collapsing centre heats up. It is not a true star yet; fusion has not started.</p>
           </li>
           <li>
             <span class="step-no">3</span>
-            <h3>Ana kol</h3>
-            <p>Hidrojen füzyonu başlar ve yıldız uzun, kararlı bir döneme girer. Yıldızlar ömürlerinin çoğunu burada geçirir. Güneş şu an burada: yaklaşık 4,6 milyar yaşında.</p>
+            <h3>Main sequence</h3>
+            <p>Hydrogen fusion begins and the star settles into a long, stable period. Stars spend most of their lives here. The Sun is here now, about 4.6 billion years old.</p>
           </li>
         </ol>
 
         <div class="branches">
           <article class="branch reveal">
-            <p class="branch-tag">Güneş benzeri yıldızlar · kütlesi yaklaşık 8 Güneş kütlesine kadar</p>
-            <h3 class="branch-title">Kızıl dev → beyaz cüce</h3>
+            <p class="branch-tag">Sun-like stars · up to about 8 solar masses</p>
+            <h3 class="branch-title">Red giant → white dwarf</h3>
             <ol class="path">
-              <li><strong>Kızıl dev.</strong> Merkezdeki hidrojen tükenir. Yıldız şişer; dış katmanları soğuyup kızıla döner.</li>
-              <li><strong>Gezegenimsi bulutsu.</strong> Dış katmanlar uzaklaşır ve geride parlayan bir gaz kabuğu kalır.</li>
-              <li><strong>Beyaz cüce.</strong> Dünya boyutlarında, çok sıcak ve yoğun bir çekirdek kalır. Milyarlarca yıl içinde yavaşça soğuyup söner.</li>
+              <li><strong>Red giant.</strong> The hydrogen in the core runs out. The star swells and its outer layers cool and turn red.</li>
+              <li><strong>Planetary nebula.</strong> The outer layers drift away, leaving a glowing shell of gas.</li>
+              <li><strong>White dwarf.</strong> A core the size of Earth stays behind, very hot and very dense. Over billions of years it cools and fades.</li>
             </ol>
-            <p class="branch-end">Güneş de bu yolu izleyecek ve ömrünün yaklaşık yarısını tamamlamış durumda.</p>
+            <p class="branch-end">The Sun will follow this path, and it has already used about half its life.</p>
           </article>
           <article class="branch reveal">
-            <p class="branch-tag">Ağır yıldızlar · kütlesi yaklaşık 8 Güneş kütlesinden fazla</p>
-            <h3 class="branch-title">Üstdev → süpernova</h3>
+            <p class="branch-tag">Heavy stars · more than about 8 solar masses</p>
+            <h3 class="branch-title">Supergiant → supernova</h3>
             <ol class="path">
-              <li><strong>Kızıl üstdev.</strong> Yıldız çok daha fazla şişer ve demire kadar ağır elementler üretir.</li>
-              <li><strong>Süpernova.</strong> Füzyondan artık enerji çıkmaz. Çekirdek çöker ve yıldız patlar; kısa süreliğine bütün bir galaksiden daha parlak olur.</li>
-              <li><strong>Nötron yıldızı ya da kara delik.</strong> Geride aşırı yoğun bir nötron yıldızı kalır. Çekirdek yeterince ağırsa kara delik oluşur.</li>
+              <li><strong>Red supergiant.</strong> The star swells much further and makes heavier elements up to iron.</li>
+              <li><strong>Supernova.</strong> Fusion no longer releases energy. The core collapses and the star explodes, briefly outshining a whole galaxy.</li>
+              <li><strong>Neutron star or black hole.</strong> An extremely dense neutron star is left behind. If the core is heavy enough, it becomes a black hole.</li>
             </ol>
-            <p class="branch-end">Gezegenlerdeki ve içimizdeki ağır elementler yıldızların içinde üretildi, süpernovalarla yayıldı.</p>
+            <p class="branch-end">The heavy elements in planets, and in us, were made inside stars and spread by supernovae.</p>
           </article>
         </div>
-        <p class="footnote reveal">8 Güneş kütlesi kesin bir sınır değildir. Hangi yıldızın hangi yolu izleyeceğini kütlesi, bileşimi ve dönüşü belirler; sınır bu değerlere göre birkaç Güneş kütlesi değişebilir.</p>
+        <p class="footnote reveal">8 solar masses is not a sharp limit. A star's mass, makeup and spin decide which path it takes, and the limit can shift by a few solar masses either way.</p>
       </div>
     </section>
 
-    <!-- Takımyıldızlar -->
+    <!-- Constellations -->
     <section class="section alt" id="sky" aria-labelledby="sky-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">04 — Gökyüzünde yön bulmak</p>
-          <h2 id="sky-title">Başlamak için <em>beş desen</em>.</h2>
-          <p>Takımyıldızlar, Dünya'dan bakınca yıldızların oluşturduğu desenlerdir. Bir desendeki yıldızlar uzayda genellikle birbirinden çok uzaktır. Aşağıdaki çizimler sadeleştirilmiştir.</p>
+          <p class="kicker">04 — Finding your way</p>
+          <h2 id="sky-title">Five patterns to <em>start with</em>.</h2>
+          <p>Constellations are patterns that stars make when seen from Earth. The stars in one pattern are usually very far apart in space. The drawings below are simplified.</p>
         </div>
 
         <div class="const-grid">
           <article class="const reveal">
-            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Orion takımyıldızının sade çizimi">
+            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Simplified drawing of the constellation Orion">
               <g stroke="rgba(238,241,248,.45)" stroke-width="1" fill="none">
                 <path d="M60 30L140 34M60 30L84 70M140 34L116 74M84 70L100 72L116 74M84 70L74 112M116 74L140 110M74 112L140 110"/>
               </g>
@@ -239,13 +239,13 @@
                 <circle cx="74" cy="112" r="2.6"/><circle cx="140" cy="110" r="3.4" fill="#cad7ff"/>
               </g>
             </svg>
-            <h3>Orion (Avcı)</h3>
-            <p class="const-meta">Kış akşamları · dünyanın her yerinden görünür</p>
-            <p>Üst üste dizilmiş üç yıldızı ara: Orion'un kemeri. Turuncu Betelgeuse bir omzunu, mavi-beyaz Rigel bir ayağını işaret eder. Kemeri uzatırsan gece gökyüzünün en parlak yıldızı Sirius'a ulaşırsın.</p>
+            <h3>Orion (the Hunter)</h3>
+            <p class="const-meta">Winter evenings · visible from anywhere on Earth</p>
+            <p>Look for three stars in a neat row: Orion's belt. Orange Betelgeuse marks one shoulder and blue-white Rigel marks one foot. Follow the belt and you reach Sirius, the brightest star in the night sky.</p>
           </article>
 
           <article class="const reveal">
-            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Büyük Ayı içindeki Büyük Kepçe'nin sade çizimi">
+            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Simplified drawing of the Big Dipper inside the Great Bear">
               <g stroke="rgba(238,241,248,.45)" stroke-width="1" fill="none">
                 <path d="M170 40L150 52L130 48L110 45M110 45L88 42L82 68L104 74Z"/>
               </g>
@@ -254,13 +254,13 @@
                 <circle cx="110" cy="45" r="2.6"/><circle cx="88" cy="42" r="2.6"/><circle cx="82" cy="68" r="2.6"/><circle cx="104" cy="74" r="2.6"/>
               </g>
             </svg>
-            <h3>Büyük Ayı</h3>
-            <p class="const-meta">Kuzey göğü · yıl boyunca kuzeyde</p>
-            <p>Yedi parlak yıldızıyla Büyük Kepçe, bu takımyıldızın en tanınmış parçasıdır. Kepçenin ağız kenarındaki iki yıldızdan bir çizgi geçir; çizgi Kutup Yıldızı'na gider.</p>
+            <h3>Great Bear</h3>
+            <p class="const-meta">Northern sky · in the north all year</p>
+            <p>Its seven bright stars form the Big Dipper, the best-known part of this constellation. Draw a line through the two stars at the open edge of the bowl; the line points to the Pole Star.</p>
           </article>
 
           <article class="const reveal">
-            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Cassiopeia'nın W biçimindeki sade çizimi">
+            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Simplified drawing of Cassiopeia as a W">
               <g stroke="rgba(238,241,248,.45)" stroke-width="1" fill="none">
                 <path d="M20 90L55 45L95 80L135 40L175 85"/>
               </g>
@@ -269,13 +269,13 @@
                 <circle cx="135" cy="40" r="3"/><circle cx="175" cy="85" r="3"/>
               </g>
             </svg>
-            <h3>Cassiopeia (Kraliçe)</h3>
-            <p class="const-meta">Kuzey göğü · Büyük Kepçe'nin karşısında</p>
-            <p>Beş parlak yıldızı belirgin bir W ya da M yapar. Sonbahar ve kış akşamlarında kuzeyde yüksekte durur; Kutup Yıldızı'na göre Büyük Kepçe'nin öbür yanındadır.</p>
+            <h3>Cassiopeia (the Queen)</h3>
+            <p class="const-meta">Northern sky · opposite the Big Dipper</p>
+            <p>Its five bright stars make a clear W or M. On autumn and winter evenings it stands high in the north; it sits on the other side of the Pole Star from the Big Dipper.</p>
           </article>
 
           <article class="const reveal">
-            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Kuğu (Cygnus) takımyıldızının sade çizimi">
+            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Simplified drawing of the constellation Cygnus">
               <g stroke="rgba(238,241,248,.45)" stroke-width="1" fill="none">
                 <path d="M100 18L100 70L70 122M35 48L100 70L165 92"/>
               </g>
@@ -284,13 +284,13 @@
                 <circle cx="35" cy="48" r="2.6"/><circle cx="165" cy="92" r="2.6"/>
               </g>
             </svg>
-            <h3>Kuğu (Cygnus)</h3>
-            <p class="const-meta">Yaz ve sonbahar akşamları · kuzey</p>
-            <p>Bir haç gibi görünen kuğu, Samanyolu'nun üzerinden uçar. En parlak yıldızı Deneb, Vega ve Altair ile birlikte Yaz Üçgeni'nin bir köşesidir.</p>
+            <h3>Cygnus (the Swan)</h3>
+            <p class="const-meta">Summer and autumn evenings · north</p>
+            <p>Shaped like a cross, the swan flies along the Milky Way. Its brightest star, Deneb, forms one corner of the Summer Triangle with Vega and Altair.</p>
           </article>
 
           <article class="const reveal">
-            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Kıvrık kuyruklu Akrep (Scorpius) takımyıldızının sade çizimi">
+            <svg class="const-svg" viewBox="0 0 200 140" role="img" aria-label="Simplified drawing of the constellation Scorpius with a curved tail">
               <g stroke="rgba(238,241,248,.45)" stroke-width="1" fill="none">
                 <path d="M40 40L60 35L75 45L88 55L105 70L120 90L115 112L95 124L72 118L58 105"/>
               </g>
@@ -300,78 +300,78 @@
                 <circle cx="115" cy="112" r="2.6"/><circle cx="95" cy="124" r="2.6"/><circle cx="72" cy="118" r="2.6"/><circle cx="58" cy="105" r="2.6"/>
               </g>
             </svg>
-            <h3>Akrep (Scorpius)</h3>
-            <p class="const-meta">En iyi güneyden görünür · kuzey yazında güneyde alçakta</p>
-            <p>Kıvrık bir kanca gibi dizilmiş yıldızlar ve ortasında kızıl bir kalp: kızıl üstdev Antares. Güney yarımkürede kışın başucundan geçer; Avrupa'daysan yaz gecelerinde ufka yakın kalır.</p>
+            <h3>Scorpius (the Scorpion)</h3>
+            <p class="const-meta">Best seen from the south · low in the northern summer sky</p>
+            <p>A hooked curve of stars with a red heart: the red supergiant Antares. From the southern hemisphere it passes overhead in winter; in Europe it stays low on summer nights.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Gökyüzüne bak -->
+    <!-- Look up -->
     <section class="section" id="look-up" aria-labelledby="lookup-title">
       <div class="wrap split reverse">
         <figure class="reveal media">
-          <img src="assets/look-up.webp" alt="Sahil otlarının üzerinde yıldızlar ve ufukta uzaktaki ışıklar; NASA'nın Kennedy Uzay Merkezi yakınındaki bir sahilde çekildi" width="640" height="427" loading="lazy">
-          <figcaption>NASA'nın Kennedy Uzay Merkezi yakınındaki bir sahilden gökyüzü. Kaynak: NASA/Glenn Benson</figcaption>
+          <img src="assets/look-up.webp" alt="Stars above beach grass and distant lights on the horizon, taken at a beach near NASA's Kennedy Space Center" width="640" height="427" loading="lazy">
+          <figcaption>The sky from a beach near NASA's Kennedy Space Center. Credit: NASA/Glenn Benson</figcaption>
         </figure>
         <div class="reveal">
-          <p class="kicker">05 — Bu gece gökyüzüne bak</p>
-          <h2 id="lookup-title">Daha iyi bir gökyüzü için <em>altı adım</em>.</h2>
+          <p class="kicker">05 — Look up tonight</p>
+          <h2 id="lookup-title">Six steps to a <em>better sky</em>.</h2>
           <ol class="tips">
-            <li><strong>Işıklardan uzaklaş.</strong> Bir park, bir tepe ya da köyün kıyısı yeter. Sokak lambalarından kısa bir sürüş uzaklaşmak bile fark eder.</li>
-            <li><strong>Gözlerine zaman ver.</strong> Karanlığa tam uyum 20–30 dakika sürer. Telefon ekranına bir kez bakmak bu süreyi baştan başlatır.</li>
-            <li><strong>Ay'a bak.</strong> Yeni ay çevresinde gökyüzü en karanlıktır. Dolunay solgun yıldızları gizler ama kendisi de güzel bir hedeftir.</li>
-            <li><strong>Kırmızı ışık kullan.</strong> Kırmızı bir el feneri, gece görüşünü bozmadan haritana bakmanı sağlar.</li>
-            <li><strong>Yıldız haritası götür.</strong> Ücretsiz bir gökyüzü uygulaması ya da kâğıt bir çizelge, gördüklerini adlandırmana yardım eder.</li>
-            <li><strong>Titreyen ışığı ayırt et.</strong> Gezegenler çoğunlukla daha sakin parlar; yıldızlar ise göz kırpıyormuş gibi titrer. Ama ufka yakın her ışık biraz titrer; bu yüzden en iyi sonuç gökte yüksekte duran ışıklarda çıkar.</li>
+            <li><strong>Get away from lights.</strong> A park, a hill or the edge of a village is enough. Even a short drive from street lamps makes a difference.</li>
+            <li><strong>Give your eyes time.</strong> Full dark adaptation takes 20–30 minutes. One look at a phone screen restarts the clock.</li>
+            <li><strong>Check the Moon.</strong> The sky is darkest around new moon. A full moon hides faint stars, but it is a fine target itself.</li>
+            <li><strong>Use red light.</strong> A red torch lets you read your chart without losing your night vision.</li>
+            <li><strong>Bring a star map.</strong> A free sky app or a paper chart helps you name what you see.</li>
+            <li><strong>Tell twinkling light apart.</strong> Planets mostly shine steady; stars twinkle as if blinking. But any light near the horizon twinkles a little, so the best results come from lights high in the sky.</li>
           </ol>
-          <p class="footnote">Kuzey yarımkürede Orion ve Akrep için güneye dön; Büyük Ayı ve Cassiopeia için kuzeye bak. Güney yarımkürede başını kaldırıp çevrene bak: Orion baş aşağı görünür ve gökyüzünün kuzey tarafında durur.</p>
+          <p class="footnote">In the northern hemisphere, face south for Orion and Scorpius and look north for the Big Dipper and Cassiopeia. In the southern hemisphere, look up and around: Orion appears upside down and sits in the northern part of the sky.</p>
         </div>
       </div>
     </section>
 
-    <!-- Test -->
+    <!-- Quiz -->
     <section class="section alt" id="quiz" aria-labelledby="quiz-title">
       <div class="wrap narrow">
         <div class="section-head reveal">
-          <p class="kicker">06 — Kendini dene</p>
-          <h2 id="quiz-title">Üç kısa <em>soru</em>.</h2>
-          <p>Her soru için bir yanıt seç. Doğrusu yeşile döner ve kısa bir açıklama çıkar.</p>
+          <p class="kicker">06 — Test yourself</p>
+          <h2 id="quiz-title">Three short <em>questions</em>.</h2>
+          <p>Pick one answer for each question. The right answer turns green and a short note appears.</p>
         </div>
 
         <div class="quiz reveal" id="quiz-box">
           <div class="quiz-bar">
-            <span>Puan: <strong id="quiz-score" aria-live="polite">0 / 3</strong></span>
-            <button class="quiz-reset" id="quiz-reset" type="button">Baştan dene</button>
+            <span>Score: <strong id="quiz-score" aria-live="polite">0 / 3</strong></span>
+            <button class="quiz-reset" id="quiz-reset" type="button">Try again</button>
           </div>
 
-          <fieldset class="question" data-answer="1" data-why="Yıldızlar, merkezlerinde hidrojen helyuma dönüştüğü için parlar; bu füzyon ışık ve ısı olarak enerji açığa çıkarır.">
-            <legend><span>1</span> Bir yıldızı parlayan şey nedir?</legend>
+          <fieldset class="question" data-answer="1" data-why="Stars shine because hydrogen fuses into helium in their cores; that fusion releases energy as light and heat.">
+            <legend><span>1</span> What makes a star shine?</legend>
             <div class="options">
-              <button class="option" type="button">Kömür gibi yanar</button>
-              <button class="option" type="button">Merkezinde hidrojen helyuma dönüşür</button>
-              <button class="option" type="button">Yakındaki gezegenlerin ışığını yansıtır</button>
+              <button class="option" type="button">It burns like coal</button>
+              <button class="option" type="button">Hydrogen fuses into helium in its core</button>
+              <button class="option" type="button">It reflects light from nearby planets</button>
             </div>
             <p class="reply" hidden></p>
           </fieldset>
 
-          <fieldset class="question" data-answer="0" data-why="Mavi ışık en sıcak yıldızlardan gelir (O sınıfı, 30.000 K üstü). Kızıl yıldızlar en soğuklarıdır.">
-            <legend><span>2</span> Hangi yıldız rengi en sıcaktır?</legend>
+          <fieldset class="question" data-answer="0" data-why="Blue light comes from the hottest stars (class O, above 30,000 K). Red stars are the coolest.">
+            <legend><span>2</span> Which star colour is the hottest?</legend>
             <div class="options">
-              <button class="option" type="button">Mavi</button>
-              <button class="option" type="button">Sarı</button>
-              <button class="option" type="button">Kırmızı</button>
+              <button class="option" type="button">Blue</button>
+              <button class="option" type="button">Yellow</button>
+              <button class="option" type="button">Red</button>
             </div>
             <p class="reply" hidden></p>
           </fieldset>
 
-          <fieldset class="question" data-answer="2" data-why="Güneş önce kızıl deve dönüşecek, dış katmanlarını bırakacak ve geride bir beyaz cüce çekirdeği kalacak.">
-            <legend><span>3</span> Güneş ömrünün sonunda neye dönüşecek?</legend>
+          <fieldset class="question" data-answer="2" data-why="The Sun will first swell into a red giant, shed its outer layers and leave a white dwarf core behind.">
+            <legend><span>3</span> What will the Sun become at the end of its life?</legend>
             <div class="options">
-              <button class="option" type="button">Süpernova ve kara delik</button>
-              <button class="option" type="button">Mavi bir üstdev</button>
-              <button class="option" type="button">Kızıl devden geriye kalan bir beyaz cüce</button>
+              <button class="option" type="button">A supernova and a black hole</button>
+              <button class="option" type="button">A blue supergiant</button>
+              <button class="option" type="button">A white dwarf left over from a red giant</button>
             </div>
             <p class="reply" hidden></p>
           </fieldset>
@@ -385,12 +385,12 @@
   <footer class="site-foot">
     <div class="wrap foot-row">
       <div>
-        <p class="foot-brand"><span aria-hidden="true">✦</span> Yıldızlar</p>
-        <p class="foot-note">Gece gökyüzüne kısa bir bakış. Bilgiler NASA ve ESA'nın eğitim sayfalarına dayanır. Fotoğraflar: NASA/Glenn Benson (Kennedy Uzay Merkezi) ve NASA/JPL-Caltech/UCLA (WISE).</p>
+        <p class="foot-brand"><span aria-hidden="true">✦</span> Stars</p>
+        <p class="foot-note">A quick look at the night sky. Facts are based on NASA and ESA education pages. Photos: NASA/Glenn Benson (Kennedy Space Center) and NASA/JPL-Caltech/UCLA (WISE).</p>
       </div>
       <div class="foot-right">
-        <p>© <span id="year">2026</span> Yıldızlar</p>
-        <a href="#top">Başa dön ↑</a>
+        <p>© <span id="year">2026</span> Stars</p>
+        <a href="#top">Back to top ↑</a>
       </div>
     </div>
   </footer>
