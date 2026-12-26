@@ -462,11 +462,14 @@ a:hover { text-decoration: underline; }
 /* ---------- Constellations ---------- */
 
 .const-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.1rem;
 }
 .const {
+  flex: 1 1 300px;
+  max-width: 384px;
   padding: 1.5rem 1.5rem 1.6rem;
   background: rgba(4, 6, 13, 0.55);
   border: 1px solid var(--line);
@@ -682,7 +685,7 @@ a:hover { text-decoration: underline; }
     align-items: stretch;
     gap: 0;
     padding: 0.5rem clamp(1.1rem, 4vw, 2.5rem) 1.2rem;
-    background: rgba(4, 6, 13, 0.97);
+    background: #04060d;
     border-bottom: 1px solid var(--line);
     display: none;
   }
